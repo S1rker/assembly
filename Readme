@@ -1,0 +1,44 @@
+Fibonacci Calculator in ARM64 Assembly
+Description
+This is a simple ARM64 assembly program that calculates the 10th Fibonacci number and prints the result using printf.
+
+The program outputs: things are here 55
+
+The Fibonacci sequence is defined as: F(0) = 0 F(1) = 1 F(n) = F(n-1) + F(n-2)
+
+File Structure
+main : Entry point that sets up stack and calls _start
+_start : Contains the loop to compute Fibonacci numbers
+.data : Contains the format string for printf
+Code Flow
+main:
+
+Sets up a stack frame
+Calls _start to compute the Fibonacci number
+Calls printf to print the result using a format string
+_start:
+
+Allocates space on the stack
+Initializes a Fibonacci array at sp + 12
+Uses a loop to compute Fibonacci numbers from F(0) to F(9)
+Final result (F(9)) is stored at sp + 44
+.data:
+
+Format string: "things are here %d \n"
+How to Build and Run
+Requirements:
+
+ARM64 Linux system or emulator (e.g., QEMU)
+as, ld, and gcc (or clang)
+To assemble, complie, link use: make
+
+To run: ./temp ; echo $?
+
+Expected output: things are here 55
+
+Notes
+Uses the System V ARM64 calling convention
+Stores Fibonacci values in memory (on the stack)
+The result is stored at [sp + 44] and used in printf
+Potential Improvements
+Accept user input to compute any n-th Fibonacci num
